@@ -1,0 +1,34 @@
+# Performance software
+
+Small tools that take friction out of day-to-day research work, shared as **specifications, not source code**.
+
+Each entry here is a markdown file (or a small folder of them) that describes exactly how a piece of software behaves: what it does, how it looks, the numbers it uses, the edge cases, and the mistakes already made and fixed. You hand the file to a coding agent and it builds your own copy.
+
+## Why specs and not code
+
+- **You can read all of it.** A spec is a few pages of plain English. Running someone else's background daemon means trusting code you have not audited; a spec has nowhere to hide anything, and the code that ends up on your machine is written there, for you.
+- **It adapts.** Different folder, different shortcut, different colours: say so when you ask for the build.
+- **It records the decisions.** The useful part of these tools is the accumulated detail about what works. That survives better in prose than in a codebase.
+
+## What's here
+
+| | What it is |
+|---|---|
+| [screenshots/](screenshots/) | A macOS menu bar app that puts every new screenshot on the clipboard and keeps the last five a click or a drag away, plus a companion daemon that pastes the previous clipboard item with Control+Cmd+V. |
+| [plotting/figure-style.md](plotting/figure-style.md) | A matplotlib figure style for research slides and write-ups: one set of rules, then exact settings for each kind of plot (grouped bars, training curves, stacked areas, scatters and more). |
+
+## How to use one
+
+1. Read the spec. Change anything you want different.
+2. Give it to a coding agent:
+
+   > Build the software described in this file. Follow it exactly unless I have said otherwise. When you are done, go through the acceptance checks and tell me which ones you verified and which need me.
+
+3. Do the acceptance checks that need a person.
+
+For the plotting style there is nothing to build. Put the file where your agent reads its instructions (a skill, a project notes file) and tell it to follow the style whenever it makes a figure.
+
+## Notes
+
+- The macOS tools were written for a recent macOS with Python 3.12 and PyObjC. They need no network access.
+- The macOS specs contain no source code, only descriptions of behaviour. The plotting guide includes a small style module and a runnable example for each kind of plot.
