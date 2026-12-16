@@ -16,6 +16,7 @@ Each entry here is a markdown file (or a small folder of them) that describes ex
 |---|---|
 | [screenshots/](screenshots/) | A macOS menu bar app that puts every new screenshot on the clipboard and keeps the last five a click or a drag away, plus a companion daemon that pastes the previous clipboard item with Control+Cmd+V. |
 | [plotting/figure-style.md](plotting/figure-style.md) | A matplotlib figure style for research slides and write-ups: one set of rules, then exact settings for each kind of plot (grouped bars, training curves, stacked areas, scatters and more). |
+| [slides/research-slides.md](slides/research-slides.md) | A guide for an agent that turns experiment results into a short deck a researcher can read cold: the order of work, what each kind of slide needs, text budgets, wording, and a checklist. |
 
 ## How to use one
 
@@ -26,7 +27,7 @@ Each entry here is a markdown file (or a small folder of them) that describes ex
 
 3. Do the acceptance checks that need a person.
 
-For the plotting style there is nothing to build. Put the file where your agent reads its instructions (a skill, a project notes file) and tell it to follow the style whenever it makes a figure.
+For the plotting style and the slides guide there is nothing to build. Put the file where your agent reads its instructions (a skill, a project notes file) and tell it to follow them whenever it makes a figure or a deck.
 
 ## Notes
 
