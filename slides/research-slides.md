@@ -1,6 +1,6 @@
 # Research slides
 
-How to make a results deck that a researcher can read cold. Written for an agent that prepares decks from experiment results, for a reader who was not there when the experiments ran. Give it to your agent alongside [the figure style](../plotting/figure-style.md).
+How to make a results deck that a researcher can read cold. Written for an agent that prepares decks from experiment results, for a reader who was not there when the experiments ran. The examples come from machine-learning experiments; the rules hold for any research that produces runs, numbers and outputs to show. Where an example says "model" or "training", read your own system and your own intervention. Give it to your agent alongside [the figure style](../plotting/figure-style.md).
 
 **Related files.** This file says what a good deck is. [The figure style](../plotting/figure-style.md) says how every plot in it is drawn. [The overnight research loop](../workflow/overnight-research-loop.md) says when the deck is drafted, refreshed and handed over during an unattended run, and how the review feeds back. Each file works alone; use all three for a deck built overnight.
 
@@ -13,7 +13,7 @@ How to make a results deck that a researcher can read cold. Written for an agent
 Check a draft against this list first. Most of the rules below exist to prevent one of these.
 
 1. **Too much text.** Long bullets, small print, a list of runs written as sentences.
-2. **The reader lacks the context to read the slide.** Which model? What was the reward? What is held out? What do the letters mean? What was the value before training?
+2. **The reader lacks the context to read the slide.** Which system or model? What was optimised or measured? What is the test set? What do the letters mean? What was the baseline value?
 3. **Wording that sounds machine-written.** Clipped ("one task never moves"), roundabout, or over-claimed ("levels off").
 4. **Analysis too shallow before the slide was framed.** A zero reported without reading the outputs; a failure slide made in two minutes.
 5. **The structure does not carry the reader.** An example with no lead-in, no divider between two sets of experiments, a conclusion no slide supports.
@@ -34,7 +34,7 @@ What readers praise, so keep doing it: real examples, a small quote beside a fig
 ## 3. The deck
 
 - **About 10 slides, 15 at most**, title and dividers included. When more results arrive, merge or replace; do not add. Backup figures stay out of the deck.
-- **Order follows the project's question**, not the order the runs happened in: baseline, can it learn at all, does it generalise, why did it fail.
+- **Order follows the project's question**, not the order the runs happened in. For example: the baseline, does the method work at all, does it hold on new data, why did it fail.
 - **Skeleton:**
   1. Title slide: the work in plain words, and the date it will be read.
   2. Overview: a "Previously" box, then what today asks and why. Say what either result would show.
@@ -45,23 +45,23 @@ What readers praise, so keep doing it: real examples, a small quote beside a fig
 
 ## 4. Slide types
 
-**Runs table.** A list of runs is a table, never sentences. Columns such as Run, Model, What changed, Steps, Result in a few words; state as Done / Running. One line above it for what all the runs share.
+**Runs table.** A list of runs is a table, never sentences. Columns such as Run, System or model, What changed, Size, Result in a few words; state as Done / Running. One line above it for what all the runs share.
 
-**Set-up slide.** One per run or group, before its first result: what is the same as the last run, what is new, the reward, what each symbol means. The results slide then needs no set-up note.
+**Set-up slide.** One per run or group, before its first result: what is the same as the last run, what is new, the objective or metric, what each symbol means. The results slide then needs no set-up note.
 
 **Results slide.**
 - Title: the finding, with a bold lead-in ("**Run 3 results:** …").
 - One figure, about 9.3 × 4.0 in on a 10 × 5.6 in slide. Or about 7 in wide with a narrow column of notes, or about 6.3 in wide with a small example beside it.
-- Name the model, and give a one-line reminder of the setting when the deck has many runs.
-- **The number that conditions the headline is on the slide.** Before a results slide is done, name the one or two numbers without which the headline could be misread, and show them: the share of answers that never finish, the share of attempts the metric is computed on, the value before training, n when it is small. Everything else about the run stays off.
+- Name the system under test (the model, the dataset, the method), and give a one-line reminder of the setting when the deck has many runs.
+- **The number that conditions the headline is on the slide.** Before a results slide is done, name the one or two numbers without which the headline could be misread, and show them: the share of items that never finish, the share of items the metric is computed on, the baseline value, n when it is small. Everything else about the run stays off.
 - **A small real example beside the figure** whenever one exists, with a label saying what the quote shows.
 - One or two notes at most. Never a caption that repeats the title.
 
-**Example slide.** The title states the example's point. Show the model's text exactly as written, with only marked cuts ("[…]"). Choose a typical example and say how common it is; an example picked for the most extreme score picks the grader's errors. Place it right after the result it explains. To open a deck about a new experiment, show one successful and one unsuccessful example before the first result.
+**Example slide.** The title states the example's point. Show the raw output exactly as produced, with only marked cuts ("[…]"). Choose a typical example and say how common it is; an example picked for the most extreme score picks the grader's errors. Place it right after the result it explains. To open a deck about a new experiment, show one successful and one unsuccessful example before the first result.
 
 **Failure slide.** Split the failures, do not only report pass / fail: passed, tried throughout but failed, tried for part, ignored the request. Say the root cause in the title. Quote one or two real cases with the reason each failed.
 
-**Reward or metric slide.** The equation, with a small box next to each symbol saying what it is ("a: 1 if the answer is correct, else 0"). Give every score's scale and direction.
+**Metric slide.** The equation or definition, with a small box next to each symbol saying what it is ("a: 1 if the answer is correct, else 0"). Give every score's scale and direction.
 
 **Results table.** For a few runs compared on several measures. Very light row fills by group, the key row bold, columns only as wide as their text so no cell wraps.
 
@@ -82,12 +82,12 @@ What readers praise, so keep doing it: real examples, a small quote beside a fig
 - Arrows are black and short, from the box to the exact point, and stop just short of the data.
 - Set text colour explicitly to black everywhere, so text the reader later types into a box does not fall back to a grey theme colour.
 
-**Examples.** One box per role, square corners, no outline, a pale fill per role (user pale blue, reasoning pale orange, output pale green, a grader's quote pale lavender), a small bold label on top, 12 pt text, the deciding words highlighted. Keep each box tight around its text. Use the same colour for a role wherever it appears, in examples and in diagrams.
+**Examples.** One box per role, square corners, no outline, a pale fill per role (for a model transcript: input pale blue, reasoning pale orange, output pale green, a grader's quote pale lavender; choose your own roles and keep them), a small bold label on top, 12 pt text, the deciding words highlighted. Keep each box tight around its text. Use the same colour for a role wherever it appears, in examples and in diagrams.
 
 **Figures.** The matplotlib figure goes in as an image at 200 dpi. Never redraw a chart with slide shapes. Everything else is in [the figure style](../plotting/figure-style.md).
 
 **Precision.**
-- Every number names its set and source where they could be confused (the paper's or ours, which held-out set, n).
+- Every number names its set and source where they could be confused (the paper's or ours, which test set, n).
 - No vague quantity words ("almost never", "rarely", "mostly"). Give the count: "1 of 124 attempts".
 - When a method is ruled out, its results leave the headline. The headline is the result under the current constraints.
 - If a number you were given does not match the data, write the accurate one and say so.
@@ -99,9 +99,11 @@ Write it the way the reader would say it aloud to a colleague: a full plain sent
 - **Titles:** a bold lead-in and the finding. A plain verdict; the numbers stay in the figure. Plain topic titles for the rest ("Setup", "Takeaways and next steps").
 - **Notes:** a few informal words. "Works okay." "Overfits a bit." "Quite big variance in this group."
 - **Use the project's terms, and only those.** Pick one word for each thing and keep it. No coined names, no internal ids, no file names. Define every letter where it is first used.
-- **Not clipped, not roundabout, no metaphor.** Describe the set-up literally: a term is "in the reward" or "not in the reward", not something the reward "pays for".
+- **Not clipped, not roundabout, no metaphor.** Describe the set-up literally: a term is "in the objective" or "not in the objective", not something the objective "pays for".
 - When one phrase is corrected, find every other use of it in the deck, figure legends included, and change them all.
 - Short sentences, active voice, one idea each.
+
+The rows are from machine-learning decks. The pattern in the last column is what carries over.
 
 | Draft | Better | Why |
 |---|---|---|
@@ -132,7 +134,7 @@ Go through it against the rendered slides, not from memory.
 - [ ] About 30 words or fewer outside the figure. Nothing under 12 pt.
 - [ ] No note repeats its title or reads values off the figure. At most one yellow box per slide.
 - [ ] Every title and note read aloud: would the reader say it?
-- [ ] Every letter and term is defined where it is first used. What is held out is said.
+- [ ] Every letter and term is defined where it is first used. The test set is named.
 - [ ] Every takeaway and next step follows from a slide in the deck.
 - [ ] Every figure goes to the newest step. No "TBD", no stale "Running".
 - [ ] At full size: no overlap, no clipped text, no wrapped table cell, nothing past the bottom edge. Look at every slide again after any late change.
