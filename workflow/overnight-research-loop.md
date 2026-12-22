@@ -1,6 +1,6 @@
 # The overnight research loop
 
-How one researcher and a few coding agents run one experiment a day: the researcher decides in the evening, the agents run and analyse overnight, and a short deck is ready to read at a fixed time the next morning. Written for an agent that runs experiments, watches them, and prepares the deck. An experiment here is any job left to run for hours without a person watching: a training run, an evaluation sweep, a search over prompts or settings, a simulation, a data collection job. The examples lean on machine-learning runs because that is where the loop was tuned; the rules do not depend on the field, the tools or the machine. Give it to your agent alongside [the slides guide](../slides/research-slides.md) and [the figure style](../plotting/figure-style.md).
+How one researcher and a few coding agents run one experiment a day: the researcher decides in the evening, the agents run and analyse overnight, and a short deck is ready to read at a fixed time the next morning. Written for an agent that runs experiments, watches them, and prepares the deck. An experiment here is any job left to run for hours without a person watching: a training run, an evaluation sweep, a search over prompts or settings, a simulation, a data collection job. No rule here depends on the kind of work, the tools or the machine. Where a rule gives an example, it is an illustration. Use the words of the project you are in: do not carry terms from one kind of work (steps, rewards, checkpoints) into another. Give it to your agent alongside [the slides guide](../slides/research-slides.md) and [the figure style](../plotting/figure-style.md).
 
 **The loop exists to spend the researcher's time well.** The researcher has about an hour a day for this project. About 20 minutes of it goes on reading the deck and deciding the next run. Everything the agents do overnight is judged by one test: at the review, does the researcher understand what happened and know what to decide, in 20 minutes, without having been there?
 
@@ -15,10 +15,10 @@ The times are the ones this loop was tuned on. Keep the gaps between them if you
 | When | Who | What |
 |---|---|---|
 | Evening, about 1 hour | Researcher and agent | Review of the last run is finished. Design of the next run: plan, design diagram, cost. The researcher gives the go. |
-| Straight after the go | Agent | Free checks, launch, record the launch, watch the first steps. |
+| Straight after the go | Agent | Free checks, launch, record the launch, watch the first results. |
 | First hour of the run | Agent | First results checked against known numbers. Draft deck made with placeholders. |
 | Overnight | Agent | Watch the run. Analyse each result as it lands. Refresh the deck. Few or no messages to the researcher. |
-| About 4 hours before the review | Agent | Final pull of results. Last analysis. Figures to the newest step. |
+| About 4 hours before the review | Agent | Final pull of results. Last analysis. Figures to the newest result. |
 | 1 hour before the review at the latest | Agent | Deck final: checklist done against rendered slides. Five-line hand-over sent. |
 | 09:00, about 20 minutes | Researcher | Reads the deck cold. Gives feedback and the decision for the next run. |
 | Same day | Agent | Feedback goes into the guides. Next design starts from the decision. |
@@ -48,7 +48,7 @@ Rules between sessions:
 2. **A written plan** in the experiment's folder: the question; what changes from the last run and what stays the same; the metric and the test set; what is kept aside for testing; the size (items, repeats, time); the cost; the stop rules; what the deck will show. If the goal changes mid-run, append a dated note. Do not rewrite the plan's history.
 3. **A design diagram shown in chat.** One picture: the run's name at the top, what is run and what it is tested on in separate columns, every score or metric with its scale and direction, and the follow-ups in a block below. The researcher reads the diagram, not the code.
 4. **The go.** The order is fixed: code, then diagram and plan, then the researcher's explicit go, then the launch. A reply about prices, keys or queue times is not a go. If the yes or no is not answered, ask once more, plainly.
-5. **A change to the plan needs the plan again.** A new model, a new start point, or a different size goes back to the researcher as a changed plan. A job submitted "to save time" and then cancelled costs more than the wait.
+5. **A change to the plan needs the plan again.** A new system under test, a new starting point, or a different size goes back to the researcher as a changed plan. A job submitted "to save time" and then cancelled costs more than the wait.
 
 What needs the researcher's go, every time: anything that spends money (API calls, compute jobs), anything that deletes, and anything that writes into a document or deck the researcher owns. What does not: reading files, analysis on results that exist, figures, the agent's own draft deck, and questions to other sessions.
 
@@ -56,13 +56,13 @@ What needs the researcher's go, every time: anything that spends money (API call
 
 Each of these was missed once. Section 12 says what it cost.
 
-- **The starting point is read, not guessed.** When a run continues from earlier work (a saved model, a dataset version, a prompt, a configuration) and the researcher says "the same start as run X", open run X's own record, copy the exact path or version, and put it in the plan the researcher sees. A folder with a similar name is not evidence.
+- **The starting point is read, not guessed.** When a run continues from earlier work (a dataset version, a prompt, a configuration, a saved model) and the researcher says "the same start as run X", open run X's own record, copy the exact path or version, and put it in the plan the researcher sees. A folder with a similar name is not evidence.
 - **The inputs exist.** List the files the run needs and their sizes. A folder can be present and hold none of the data that matters.
 - **What ran before.** Check the logbook and earlier result files before calling a setting "untested", and pick settings that are known to work.
 - **Spend caps sized to the budget.** A cap on paid calls (the system under test, automatic graders) is set near the approved budget for the run, not at a small multiple of a projection. Project the cost with the real output length. **A cap that is hit must stop the job.** It must never be recorded as an ordinary failed call while the run continues.
-- **Free checks instead of a smoke job.** Offline tests, a CPU-only test of the launch script, the reviewer's read of the diff, the job lead's reply. Then submit the real run and watch its first steps closely. A separate smoke job costs a queue wait and a round trip with the researcher. Keep it for launches where a failure would be expensive.
+- **Free checks instead of a smoke job.** Offline tests, a cheap dry run of the launch script, the reviewer's read of the diff, the job lead's reply. Then submit the real run and watch its first results closely. A separate smoke job costs a queue wait and a round trip with the researcher. Keep it for launches where a failure would be expensive.
 - **No chained jobs.** No job that starts by itself when another ends. Each job is submitted by hand when the one before it has been looked at.
-- **Plain run names everywhere.** The same short name ("Run 7 (no penalty)") in the plan, the experiment tracker, the viewer, the figures and the deck. Never a folder or job id as a name.
+- **Plain run names everywhere.** The same short name ("Run 7 (shorter prompt)") in the plan, the experiment tracker, any results tool, the figures and the deck. Never a folder or job id as a name.
 - **The login outlives the plan.** Where access expires during the night (a login session, a token, a reservation), note the expiry time. The agent does not renew a login by itself and never handles a password or a private key. Plan the final pull of results before the expiry and tell the researcher what will still be running after it.
 - **Storage has room.** Check quotas (bytes and file count) before launch. A full quota kills every running job at once.
 
@@ -93,7 +93,7 @@ The researcher's main complaint about early decks was shallow analysis: a failur
 - **Break every result down** by task, by time, and by kind of output before choosing what the slide says.
 - **Read the raw outputs.** A zero is looked into before it is reported: a 0% score can hide a system that does the task and fails one detail of the grader. When every condition scores zero on a task, suspect the harness first and tell the researcher first.
 - **Test the obvious explanations against the data**: a regrade, a split by an obvious variable, the same inputs before and after the change under test. Then say the root cause, or say plainly that the cause is not known. Do not write a cause the data does not show.
-- **Compare with earlier runs** like for like (per step, per hour, per unit of cost), with the settings that differ listed. With many runs behind you, the earlier runs are the baseline for speed and for learning.
+- **Compare with earlier runs** like for like (per item, per hour, per unit of cost), with the settings that differ listed. With many runs behind you, the earlier runs are the baseline for speed and for learning.
 - **Pick examples while reading.** One typical example for each finding, and before and after the change where it applies. Note how common the example is. An example chosen for the most extreme score is usually a grader error.
 - **Make the figures as you go**, from scripts, in [the figure style](../plotting/figure-style.md): a rate gets an interval, a curve over time gets a band, and the same run keeps the same colour all night. Show a plot in chat when the data has a shape.
 - **Recompute the numbers** that will be on slides from the result files, with a script kept in the experiment's folder. Record the exact counts ("13 of 14"), not only the percentage.
@@ -107,7 +107,7 @@ The slide rules are in [the slides guide](../slides/research-slides.md). These a
 - **Read the slides guide and the figure style in full before building**, and again after any context reset. A deck built from a half-remembered guide came back with every old mistake in it.
 - **A new deck each morning**, made as a copy of the day before, named with the date and a one-line result. Old decks are left as they are; they are the record.
 - **About 10 slides, 15 at most.** The copy starts with yesterday's slides: delete and merge. Do not carry everything over.
-- **Refresh at each result**, and at the latest one hour before the review. Every figure goes to the newest step. No "TBD" and no stale "Running" at hand-over.
+- **Refresh at each result**, and at the latest one hour before the review. Every figure includes the newest result. No "TBD" and no stale "Running" at hand-over.
 - **Figures come from committed scripts**, follow [the figure style](../plotting/figure-style.md), and go in as images. Send the researcher the PDFs as well.
 - **Show the hidden losses.** One line on the runs slide: restarts, a wrong setting found late, a costlier machine than planned, and the spend at a stated time. The researcher cannot weigh a result without knowing what it cost.
 - **Say what is still running** and when its next result is due.
@@ -158,7 +158,7 @@ These do not relax because it is late or because the run is going well.
 
 Each line is a real night.
 
-- **A wrong starting point.** Three runs were launched from a saved model with a similar folder name to the one asked for. The first test showed a number far from the parent's and was reported without the contradiction being seen. A night of runs and a deck compared different starts.
+- **A wrong starting point.** Three runs were launched from a saved state with a similar folder name to the one asked for. The first test showed a number far from the parent's and was reported without the contradiction being seen. A night of runs and a deck compared different starts.
 - **A spend cap that was too small and did not stop the job.** The cap was sized from a projection that ignored how long the outputs were. It was hit two thirds of the way through. Failed grader calls were scored as a neutral value, so the objective quietly lost a term and the run went on for an hour. Everything after that step was unusable.
 - **An alert nobody saw.** A watcher printed three alerts into its log over an hour. Nothing surfaced them until another session asked.
 - **A watcher on the wrong job.** Only the newest job was watched. An older run crashed and stood dead for four hours.
@@ -215,7 +215,7 @@ Set these for your own loop and keep them in the file:
 
 - [ ] Slides guide and figure style re-read since the last context reset.
 - [ ] Every number on a slide recomputed from files, or marked as someone else's.
-- [ ] Every figure to the newest step. No "TBD", no stale status.
+- [ ] Every figure to the newest result. No "TBD", no stale status.
 - [ ] Hidden losses and spend on the runs slide, with the time.
 - [ ] The last slide asks for the decision.
 - [ ] Every slide looked at as rendered, after the last change.
