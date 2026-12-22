@@ -2,6 +2,8 @@
 
 How to make a results deck that a researcher can read cold. Written for an agent that prepares decks from experiment results, for a reader who was not there when the experiments ran. Give it to your agent alongside [the figure style](../plotting/figure-style.md).
 
+**Related files.** This file says what a good deck is. [The figure style](../plotting/figure-style.md) says how every plot in it is drawn. [The overnight research loop](../workflow/overnight-research-loop.md) says when the deck is drafted, refreshed and handed over during an unattended run, and how the review feeds back. Each file works alone; use all three for a deck built overnight.
+
 **The goal is the reader's understanding.** The reader opens the deck in the morning, after a day with many runs, and was not in the sessions that ran them. Every slide must give its point in seconds, and the deck must say what was learnt and what to decide.
 
 **Simple, with the right level of information.** For every element on a slide ask one question: does the reader need this to read the result correctly? If yes, it must be there, even on a simple slide. If no, it goes. There are two ways to fail: a slide padded with setting detail and side findings, and a clean slide whose headline number cannot be interpreted because the one number that conditions it is missing.
@@ -21,7 +23,7 @@ What readers praise, so keep doing it: real examples, a small quote beside a fig
 
 ## 2. Order of work
 
-1. **Brief.** What the deck is for and when it will be read.
+1. **Brief.** What the deck is for and when it will be read. For a deck built during an unattended run, the timetable is in [the overnight research loop](../workflow/overnight-research-loop.md).
 2. **Story before slides.** Write the story in three or four sentences: where the project stood, what today asked, what was found, what follows. Each slide is one step of it.
 3. **Root cause before framing.** For each result, and above all each failure or surprise: break it down (by task, step, answer), read the raw outputs, and test the obvious explanations against the data. Only then choose the one thing the slide says. Look into a zero before reporting it; a 0% score can hide a model that was doing the task and failing one detail of the grader. A simple slide is the output of a long analysis.
 4. **Verify numbers.** Recompute from files where possible. Know which numbers you took from someone else's message, and say which in the hand-over.

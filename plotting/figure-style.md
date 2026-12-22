@@ -4,6 +4,8 @@ A matplotlib style for research figures: results slides, reports and write-ups. 
 
 **How to use it.** Give this file to the agent that makes your figures (as a skill or a project notes file) and tell it to follow the style for every plot. The rules are written as instructions. Where a number is given (a font size, a bar width, a colour) it is the value to use, not a suggestion.
 
+**Related files.** How a figure sits on a slide (size, notes, the example beside it) is in [the slides guide](../slides/research-slides.md). When figures are made and refreshed during an unattended run is in [the overnight research loop](../workflow/overnight-research-loop.md). This file works alone.
+
 ## Contents
 
 - [The rules that matter most](#the-rules-that-matter-most)

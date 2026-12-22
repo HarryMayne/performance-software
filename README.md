@@ -17,6 +17,7 @@ Each entry here is a markdown file (or a small folder of them) that describes ex
 | [screenshots/](screenshots/) | A macOS menu bar app that puts every new screenshot on the clipboard and keeps the last five a click or a drag away, plus a companion daemon that pastes the previous clipboard item with Control+Cmd+V. |
 | [plotting/figure-style.md](plotting/figure-style.md) | A matplotlib figure style for research slides and write-ups: one set of rules, then exact settings for each kind of plot (grouped bars, training curves, stacked areas, scatters and more). |
 | [slides/research-slides.md](slides/research-slides.md) | A guide for an agent that turns experiment results into a short deck a researcher can read cold: the order of work, what each kind of slide needs, text budgets, wording, and a checklist. |
+| [workflow/overnight-research-loop.md](workflow/overnight-research-loop.md) | The daily loop for one researcher and a few coding agents: design and approval in the evening, an unattended run watched overnight, root-cause analysis, a deck that is final an hour before a fixed morning review, and the hand-over. With the rules for approvals, spend caps, watchers and context resets, and the mistakes behind them. |
 | [viewers/](viewers/) | How to build local web apps for reading research data (model responses, judge verdicts, agent trajectories): the stack (SvelteKit), the design rules and what was tried and removed, how an agent should build and test one, a full specification of a trajectory viewer, and the record format experiments write for it. |
 
 ## How to use one
@@ -28,7 +29,7 @@ Each entry here is a markdown file (or a small folder of them) that describes ex
 
 3. Do the acceptance checks that need a person.
 
-For the plotting style and the slides guide there is nothing to build. Put the file where your agent reads its instructions (a skill, a project notes file) and tell it to follow them whenever it makes a figure or a deck.
+For the plotting style, the slides guide and the overnight research loop there is nothing to build. Put the file where your agent reads its instructions (a skill, a project notes file) and tell it to follow them whenever it makes a figure, builds a deck or runs an experiment unattended. The three are separate modules that link to each other where one needs another: take one, or all three.
 
 The viewers folder is both. Give your agent [viewers/README.md](viewers/README.md) as standing instructions whenever it builds or changes a data viewer, and give it [viewers/trajectory-viewer.md](viewers/trajectory-viewer.md) with the build prompt above if you want that app.
 
