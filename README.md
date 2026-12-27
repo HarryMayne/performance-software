@@ -15,6 +15,7 @@ Each entry here is a markdown file (or a small folder of them) that describes ex
 | | What it is |
 |---|---|
 | [screenshots/](screenshots/) | A macOS menu bar app that puts every new screenshot on the clipboard and keeps the last five a click or a drag away, plus a companion daemon that pastes the previous clipboard item with Control+Cmd+V. |
+| [tracking/daily-check-in.md](tracking/daily-check-in.md) | A macOS end-of-day check-in: three scores from 1 to 10 at 17:45 on weekdays, and a native stats window that shows trends, patterns, and which logged habits (sleep, exercise, screen time) go with your better days. Can be built in stages; the core needs no permissions. |
 | [plotting/figure-style.md](plotting/figure-style.md) | A matplotlib figure style for research slides and write-ups: one set of rules, then exact settings for each kind of plot (grouped bars, training curves, stacked areas, scatters and more). |
 | [slides/research-slides.md](slides/research-slides.md) | A guide for an agent that turns experiment results into a short deck a researcher can read cold: the order of work, what each kind of slide needs, text budgets, wording, and a checklist. |
 | [workflow/overnight-research-loop.md](workflow/overnight-research-loop.md) | The daily loop for one researcher and a few coding agents: design and approval in the evening, an unattended run watched overnight, root-cause analysis, a deck that is final an hour before a fixed morning review, and the hand-over. With the rules for approvals, spend caps, watchers and context resets, and the mistakes behind them. |
@@ -36,4 +37,4 @@ The viewers folder is both. Give your agent [viewers/README.md](viewers/README.m
 ## Notes
 
 - The macOS tools were written for a recent macOS with Python 3.12 and PyObjC. They need no network access.
-- The macOS and viewer specs contain no source code, only descriptions of behaviour. The plotting guide includes a small style module and a runnable example for each kind of plot.
+- The macOS and viewer specs contain no source code, only descriptions of behaviour (plus the odd shell command or data example). The plotting guide includes a small style module and a runnable example for each kind of plot.
